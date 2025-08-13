@@ -1,6 +1,6 @@
 body {
     font-family: 'Open Sans', sans-serif;
-    background-color: #F4F9F4; /* soft mint */
+    background-color: #F4F9F4;
     color: #333;
     margin: 0;
     padding: 0;
@@ -9,8 +9,9 @@ body {
 /* Navigation Menu */
 nav {
     display: flex;
+    flex-wrap: wrap;
     justify-content: flex-start;
-    background-color: #3498DB; /* vibrant blue */
+    background-color: #3498DB;
     padding: 10px 20px;
     position: fixed;
     top: 0;
@@ -30,38 +31,45 @@ nav a {
 }
 
 nav a:hover {
-    background-color: #1ABC9C; /* teal hover */
-    color: white;
+    background-color: #1ABC9C;
 }
 
 /* Header */
 .header {
-    background: linear-gradient(135deg, #3498DB, #1ABC9C); /* blue to teal */
+    background: linear-gradient(135deg, #3498DB, #1ABC9C);
     color: white;
     text-align: center;
     padding: 80px 20px 40px;
     margin-top: 60px;
 }
 
-.image {
-    width: 600px;
-    height: auto;
-    margin: 0 auto;
+/* Header images - responsive */
+.header-images {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: nowrap;
+    overflow: hidden;
 }
 
-.header h1 {
-    font-family: 'Poppins', sans-serif;
-    font-size: 3em;
-    margin: 0;
-    padding-bottom: 10px;
+.header-images img {
+    height: 200px;
+    width: auto;
+    object-fit: cover;
+    transition: transform 0.3s ease;
 }
 
-.header p {
-    font-size: 1.2em;
-    font-weight: 300;
+.header-images img.big {
+    height: 300px;
+    z-index: 2;
 }
 
-/* Container Cards */
+.header-images img.tilt-left { transform: rotate(-5deg); }
+.header-images img.tilt-right { transform: rotate(5deg); }
+.header-images img:hover { transform: scale(1.05); }
+
+/* Container */
 .container {
     width: 85%;
     margin: 40px auto;
@@ -69,6 +77,21 @@ nav a:hover {
     background-color: #FFFFFF;
     border-radius: 15px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    overflow-x: auto;
+}
+
+/* Responsive Images Global */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Specific fix for EDC section image */
+#edcSection img {
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
 }
 
 /* Headings */
@@ -79,7 +102,7 @@ h2 {
     font-size: 2em;
 }
 
-/* Form Elements */
+/* Form */
 .form-group {
     margin-bottom: 20px;
 }
@@ -97,11 +120,7 @@ textarea, input[type="number"], select {
     border: 1px solid #ccc;
     border-radius: 8px;
     font-size: 1em;
-    background-color: #E8F8F5; /* light teal */
-}
-
-textarea {
-    resize: vertical;
+    background-color: #E8F8F5;
 }
 
 /* Button Group */
@@ -114,7 +133,7 @@ textarea {
 
 .btn {
     padding: 12px 30px;
-    background-color: #1ABC9C; /* teal */
+    background-color: #1ABC9C;
     color: white;
     border: none;
     border-radius: 8px;
@@ -125,15 +144,7 @@ textarea {
     box-shadow: 0 4px 8px rgba(26, 188, 156, 0.3);
 }
 
-.btn.secondary {
-    background-color: #3498DB; /* blue secondary */
-    color: white;
-    box-shadow: none;
-}
-
-.btn:hover {
-    background-color: #16A085; /* darker teal */
-}
+.btn.secondary { background-color: #3498DB; }
 
 /* Table */
 table {
@@ -155,16 +166,6 @@ th {
 
 td {
     background-color: #F4F9F4;
-    color: #444;
-}
-
-td a {
-    color: #3498DB;
-    text-decoration: none;
-}
-
-td a:hover {
-    text-decoration: underline;
 }
 
 /* Footer */
@@ -177,156 +178,24 @@ footer {
     border-top: 5px solid #2980B9;
 }
 
-footer p {
-    margin: 0;
-    font-size: 0.9em;
-}
+/* ===== Responsive Fixes ===== */
+@media (max-width: 768px) {
+    /* Header images stack on mobile */
+    .header-images {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
 
-footer i {
-    color: #FFD700;
-    margin-left: 5px;
-}
-
-/* Header Images */
-.header-images {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    margin-bottom: 20px;
-    flex-wrap: wrap;
-}
-
-.header-images img {
-    height: 200px;
-    width: auto;
-    object-fit: cover;
-    border: none;
-    box-shadow: none;
-    transition: transform 0.3s ease;
-}
-
-.header-images img.big {
-    height: 300px;
-    z-index: 2;
-}
-
-.header-images img.tilt-left {
-    transform: rotate(-5deg);
-}
-
-.header-images img.tilt-right {
-    transform: rotate(5deg);
-}
-
-.header-images img:hover {
-    transform: scale(1.05);
-}
-
-#aboutSection p {
-    text-align: justify;
-}
-
-label[for="ingredients"] {
-    font-weight: bold;
-    color: #1ABC9C; /* highlight teal */
-}
-
-#ingredients {
-    border: 2px solid #1ABC9C; /* tebal + warna teal */
-    padding: 8px;
-}
-
-/* --- Responsive Layout --- */
-@media (max-width: 1024px) {
-    nav {
-        flex-direction: column;
-        align-items: center;
+    .header-images img,
+    .header-images img.big {
+        height: auto;
+        width: 100%;
+        max-width: 300px;
+        transform: none;
     }
 
     nav a {
         padding: 10px;
         font-size: 16px;
-    }
-
-    .header h1 {
-        font-size: 2em;
-    }
-
-    .header p {
-        font-size: 1em;
-    }
-}
-
-@media (max-width: 768px) {
-    .container {
-        width: 95%;
-        padding: 15px;
-    }
-
-    /* Kekalkan gambar header sebelah-sebelah */
-    .header-images {
-        display: flex;
-        flex-wrap: nowrap; /* jangan stack */
-        justify-content: center;
-        gap: 10px;
-        overflow-x: auto; /* boleh scroll kalau tak muat */
-    }
-
-    .header-images img {
-        height: auto;
-        max-width: 120px; /* kecilkan sikit untuk phone */
-        flex-shrink: 0;
-    }
-
-    table {
-        display: block;
-        overflow-x: auto;
-        white-space: nowrap;
-    }
-
-    textarea,
-    input[type="number"],
-    select {
-        width: 100%;
-    }
-
-    .button-group {
-        flex-direction: column;
-        gap: 10px;
-    }
-}
-
-@media (max-width: 480px) {
-    nav a {
-        font-size: 14px;
-        padding: 8px;
-    }
-
-    .header h1 {
-        font-size: 1.5em;
-    }
-
-    h2 {
-        font-size: 1.5em;
-    }
-}
-
-/* Default untuk laptop & desktop */
-.header-images {
-    display: flex;
-    flex-wrap: wrap; /* Biar gambar boleh turun ke bawah bila tak muat */
-    justify-content: center;
-    gap: 10px;
-}
-
-/* Mobile view: kekalkan side-by-side scroll */
-@media (max-width: 768px) {
-    .header-images {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-    }
-
-    .header-images img {
-        flex-shrink: 0;
     }
 }
