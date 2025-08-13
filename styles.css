@@ -199,3 +199,50 @@ footer {
         font-size: 16px;
     }
 }
+
+/* Default (desktop & laptop) */
+.header-images {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: nowrap; /* kekal sebelah-sebelah */
+}
+
+.header-images img {
+    height: 200px;
+    width: auto;
+    object-fit: contain;
+}
+
+.header-images img.big {
+    height: 300px;
+}
+
+/* EDC section image default */
+#edcSection img {
+    max-width: 600px;
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto 20px;
+}
+
+/* Mobile view */
+@media (max-width: 768px) {
+    .header-images {
+        flex-wrap: wrap; /* bila mobile, stack */
+    }
+    .header-images img,
+    .header-images img.big {
+        height: auto;
+        width: 100%; /* penuh lebar container */
+        max-width: 100%;
+    }
+    #edcSection img {
+        max-width: 100%; /* auto kecil ikut skrin */
+    }
+    .container {
+        width: 95%; /* kurangkan lebar supaya tak overflow */
+        padding: 15px;
+    }
+}
