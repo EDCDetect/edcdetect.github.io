@@ -246,3 +246,98 @@ footer {
         padding: 15px;
     }
 }
+
+/* Label "Check Ingredients:" */
+label[for="ingredients"] {
+    font-weight: bold;
+    color: #1ABC9C; /* warna teal */
+    font-size: 1.1em;
+}
+
+/* Kotak textarea untuk Check Ingredients */
+#ingredients {
+    border: 2px solid #1ABC9C; /* border tebal warna teal */
+    padding: 10px;
+    border-radius: 8px;
+    background-color: #E8F8F5; /* light teal */
+    font-size: 1em;
+    font-family: 'Open Sans', sans-serif;
+}
+
+/* Navigation container */
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+/* Logo */
+.logo {
+    color: white;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+/* Hamburger icon (hidden by default on laptop) */
+.hamburger {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: white;
+}
+
+/* Navigation links (default for laptop) */
+.nav-links {
+    display: flex;
+    gap: 15px;
+}
+
+/* For mobile view */
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+    }
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        background-color: #3498DB;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        padding: 10px 0;
+    }
+    .nav-links a {
+        padding: 10px 20px;
+        display: block;
+    }
+    .nav-links.active {
+        display: flex;
+    }
+}
+
+/* Navigation container */
+.nav-links {
+    display: flex;
+    gap: 20px; /* Jarak antara link */
+    margin-right: 50px; /* Jarak dari tepi kanan */
+}
+
+/* Mobile style */
+@media (max-width: 768px) {
+    .nav-links {
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: white;
+        padding: 20px;
+        margin-right: 0; /* Reset untuk mobile */
+        display: none;
+    }
+
+    .nav-links.active {
+        display: block;
+    }
+}
