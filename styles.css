@@ -341,3 +341,12 @@ label[for="ingredients"] {
         display: block;
     }
 }
+
+@media (max-width: 768px) {
+    .hamburger {
+        position: absolute;
+        top: 15px;      /* jarak dari atas */
+        right: 15px;    /* jarak dari kanan supaya tak mepet */
+        transform: none;
+    }
+}
