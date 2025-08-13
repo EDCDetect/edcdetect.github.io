@@ -350,3 +350,245 @@ label[for="ingredients"] {
         transform: none;
     }
 }
+
+/* Navigation container */
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px; /* jarak kiri kanan */
+    background-color: white;
+    position: relative;
+}
+
+/* Hamburger button */
+.hamburger {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* Nav links desktop */
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+/* Mobile view */
+@media (max-width: 768px) {
+    .hamburger {
+        display: block; /* Tunjuk hamburger */
+    }
+
+    .nav-links {
+        display: none; /* Sembunyi menu asal */
+        flex-direction: column;
+        position: absolute;
+        top: 60px; /* Turun bawah navbar */
+        right: 20px;
+        background: white;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        z-index: 1000;
+    }
+
+    .nav-links a {
+        padding: 8px 0;
+        text-decoration: none;
+        color: black;
+    }
+
+    .nav-links.active {
+        display: flex; /* Muncul bila klik hamburger */
+    }
+}
+
+/* Hide hamburger in desktop */
+.hamburger {
+    display: none;
+}
+
+/* Show hamburger & hide menu in mobile */
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        font-size: 28px;
+        cursor: pointer;
+        z-index: 1000;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        background-color: #333;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 200px;
+        padding: 10px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        color: white;
+        padding: 10px;
+        text-decoration: none;
+    }
+
+    .nav-links a:hover {
+        background-color: #444;
+    }
+}
+
+/* Default (Laptop & Desktop) - menu visible, hamburger hidden */
+.hamburger {
+    display: none;
+}
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+/* Mobile view - hide nav-links, show hamburger */
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+        position: fixed;
+        top: 15px;
+        right: 15px;
+        font-size: 28px;
+        cursor: pointer;
+        z-index: 1000;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        background-color: #333;
+        position: fixed;
+        top: 60px;
+        right: 0;
+        width: 200px;
+        padding: 10px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        color: white;
+        padding: 10px;
+        text-decoration: none;
+    }
+
+    .nav-links a:hover {
+        background-color: #444;
+    }
+}
+
+/* Navigation container */
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: #1a73e8;
+    color: white;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Default (Laptop & Desktop) */
+.hamburger {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile view */
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        background-color: #1a73e8;
+        position: fixed;
+        top: 60px;
+        right: 0;
+        width: 200px;
+        padding: 15px;
+        box-shadow: -2px 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .nav-links a:last-child {
+        border-bottom: none;
+    }
+}
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  background-color: transparent;
+  z-index: 1000;
+}
+
+nav.scrolled {
+  background-color: rgba(255, 255, 255, 0.95); /* putih lembut */
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+nav .nav-links a {
+  color: white; /* masa transparent, putih */
+  text-decoration: none;
+  margin-left: 20px;
+  transition: color 0.3s;
+}
+
+nav.scrolled .nav-links a {
+  color: black; /* bila scroll tukar hitam */
+}

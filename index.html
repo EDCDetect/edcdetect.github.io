@@ -13,15 +13,16 @@
 <body>
     <!-- Navigation Menu -->
     <nav>
-        <div class="nav-container">
-        <div class="logo">EDC Detect</div>
-        <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
-        <div class="nav-links">
-            <a href="#header">Ingredient Checker</a>
-            <a href="#aboutSection">About Us</a>
-            <a href="#edcSection">About EDCs</a>
-            <a href="#resultSection">Results</a>
-        </div>
+   <div class="nav-container">
+    <div class="logo">EDC Detect</div>
+    <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+    <div class="nav-links" id="navLinks">
+      <a href="#header">Ingredient Checker</a>
+      <a href="#aboutSection">About Us</a>
+      <a href="#edcSection">About EDCs</a>
+      <a href="#resultSection">Results</a>
+    </div>
+  </div>
     </nav>
 
     <!-- Main Content -->
@@ -143,5 +144,31 @@
             document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
         }
     </script>
+  <script>
+function toggleMenu() {
+    document.querySelector('.nav-links').classList.toggle('active');
+}
+</script>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
+}
+</script>
+<script>
+    const nav = document.querySelector("nav");
+
+    window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) {
+            nav.classList.add("scrolled");
+        } else {
+            nav.classList.remove("scrolled");
+        }
+    });
+
+    function toggleMenu() {
+        document.querySelector(".nav-links").classList.toggle("active");
+    }
+</script>
 </body>
 </html>
